@@ -7,7 +7,7 @@ import { findUserById } from "./users";
 
 export type CurrentUser = {
   id: string;
-  name: { en: string; ar: string };
+  name: { en: string; ar: string; fr: string };
   email: string;
   role: Role;
 };

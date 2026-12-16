@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "title": "RTL SaaS Starter — modèle Next.js 16 pour applications arabes et anglaises",
+    "description": "Modèle SaaS prêt pour la production sur Next.js 16, avec prise en charge native de l'écriture de droite à gauche, i18n arabe/anglais, authentification, tableau de bord par rôle et mode sombre."
+  },
+  "nav": {
+    "features": "Fonctionnalités",
+    "pricing": "Tarifs",
+    "login": "Se connecter",
+    "dashboard": "Tableau de bord",
+    "getStarted": "Commencer"
+  },
+  "hero": {
+    "badge": "Next.js 16 · React 19 · Tailwind CSS v4",
+    "title": "Lancez des produits SaaS qui semblent natifs en arabe et en anglais",
+    "subtitle": "Un modèle prêt pour la production, avec de vraies mises en page de droite à gauche, un formatage selon la langue, une authentification et un tableau de bord par rôle. Clonez-le, renommez-le, lancez-le.",
+    "primaryCta": "Essayer le tableau de bord",
+    "secondaryCta": "Voir sur GitHub"
+  },
+  "features": {
+    "title": "Tout ce qu'il faut pour lancer un produit bilingue",
+    "subtitle": "Les parties difficiles des produits de droite à gauche, résolues une fois et bien résolues.",
+    "items": {
+      "rtl": {
+        "title": "Du vrai RTL, pas du CSS inversé",
+        "body": "Des propriétés logiques partout, donc chaque marge, bordure et icône se retourne correctement, plus le formatage Intl avec les chiffres arabo-indiens."
+      },
+      "i18n": {
+        "title": "i18n sans dépendance",
+        "body": "Des routes préfixées par la langue avec next/root-params, la négociation de l'en-tête Accept-Language et une préférence de langue mémorisée."
+      },
+      "auth": {
+        "title": "Sessions sûres",
+        "body": "Des cookies JWT signés et HTTP-only avec jose, des routes protégées dans le proxy et une vérification côté serveur dans chaque action."
+      },
+      "dashboard": {
+        "title": "Tableau de bord par rôle",
+        "body": "Rôles administrateur et membre, une barre latérale adaptative, des tableaux de données et des cartes d'indicateurs prêtes pour vos données."
+      },
+      "ai": {
+        "title": "Assistant IA bilingue",
+        "body": "Un chat en flux avec le SDK AI de Vercel qui répond dans la langue de l'utilisateur et affiche correctement un Markdown mêlant arabe et anglais."
+      },
+      "theme": {
+        "title": "Mode sombre et belles polices",
+        "body": "Un thème qui suit le système sans clignotement, plus Inter et IBM Plex Sans Arabic optimisées par next/font."
+      }
+    }
+  },
+  "pricing": {
+    "title": "Des tarifs simples et transparents",
+    "subtitle": "Section de tarifs d'exemple, prête à être reliée à votre prestataire de facturation.",
+    "perMonth": "/mois",
+    "popular": "Le plus choisi",
+    "cta": "Choisir cette offre",
+    "plans": {
+      "starter": {
+        "name": "Découverte",
+        "price": 0,
+        "description": "Pour les projets personnels et les prototypes.",
+        "features": ["1 espace de travail", "Jusqu'à 3 membres", "Assistance communautaire"]
+      },
+      "pro": {
+        "name": "Pro",
+        "price": 29,
+        "description": "Pour les équipes qui grandissent et passent en production.",
+        "features": [
+          "Espaces de travail illimités",
+          "Jusqu'à 25 membres",
+          "Accès par rôle",
+          "Assistance par e-mail prioritaire"
+        ]
+      },
+      "enterprise": {
+        "name": "Entreprise",
+        "price": 99,
+        "description": "Pour les organisations aux besoins avancés.",
+        "features": [
+          "Membres illimités",
+          "SSO et journaux d'audit",
+          "Responsable de compte dédié",
+          "Disponibilité garantie de 99,9 %"
+        ]
+      }
+    }
+  },
+  "footer": {
+    "rights": "Logiciel libre sous licence MIT.",
+    "builtBy": "Créé par"
+  },
+  "auth": {
+    "title": "Bon retour",
+    "subtitle": "Connectez-vous à votre tableau de bord",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion…",
+    "invalid": "E-mail ou mot de passe incorrect.",
+    "demoTitle": "Comptes de démonstration",
+    "demoAdmin": "Administrateur",
+    "demoMember": "Membre",
+    "demoPassword": "Mot de passe",
+    "backHome": "Retour à l'accueil"
+  },
+  "dashboard": {
+    "nav": {
+      "overview": "Vue d'ensemble",
+      "assistant": "Assistant IA",
+      "users": "Utilisateurs",
+      "settings": "Réglages",
+      "logout": "Se déconnecter"
+    },
+    "assistant": {
+      "title": "Assistant IA",
+      "copy": "Copier le message",
+      "copied": "Copié",
+      "subtitle": "Posez votre question en arabe ou en anglais. Les réponses suivent votre langue.",
+      "placeholder": "Écrivez à l'assistant… (Entrée pour envoyer, Maj+Entrée pour une nouvelle ligne)",
+      "send": "Envoyer",
+      "stop": "Arrêter",
+      "newChat": "Nouvelle conversation",
+      "demoBadge": "Mode démonstration",
+      "demoHint": "Aucune OPENAI_API_KEY n'est définie, les réponses sont donc préparées à l'avance. Ajoutez une clé pour parler à un vrai modèle.",
+      "emptyTitle": "Comment puis-je aider aujourd'hui ?",
+      "emptyBody": "Essayez une de ces questions, ou écrivez la vôtre dans l'une des deux langues.",
+      "suggestions": [
+        "Résume les indicateurs de ce mois pour mon équipe",
+        "اكتب رسالة ترحيب للعملاء الجدد",
+        "Comment ajouter une nouvelle langue à ce modèle ?",
+        "ما الفرق بين الخصائص المنطقية والفيزيائية في CSS؟"
+      ],
+      "error": "Une erreur s'est produite pendant la génération de la réponse.",
+      "retry": "Réessayer"
+    },
+    "greeting": "Bon retour, {name}",
+    "overview": {
+      "subtitle": "Voici ce qui se passe pour votre produit ce mois-ci.",
+      "stats": {
+        "revenue": "Chiffre d'affaires mensuel",
+        "customers": "Clients actifs",
+        "conversion": "Taux de conversion",
+        "churn": "Attrition"
+      },
+      "vsLastMonth": "par rapport au mois dernier",
+      "chartTitle": "Chiffre d'affaires des 12 derniers mois",
+      "activityTitle": "Activité récente",
+      "activity": [
+        "Layla Nasser a accepté l'invitation à l'espace de travail",
+        "Passage à l'offre Pro pour Al Noor Academy",
+        "Omar Haddad a exporté le rapport mensuel",
+        "Nouveau prospect entreprise à Riyad"
+      ]
+    },
+    "users": {
+      "title": "Utilisateurs",
+      "subtitle": "Gérez les membres de votre équipe et leurs rôles.",
+      "name": "Nom",
+      "email": "E-mail",
+      "role": "Rôle",
+      "status": "Statut",
+      "joined": "Inscription",
+      "roles": { "admin": "Administrateur", "member": "Membre" },
+      "statuses": { "active": "Actif", "invited": "Invité", "suspended": "Suspendu" },
+      "noAccessTitle": "Administrateurs seulement",
+      "noAccessBody": "Vous avez besoin du rôle administrateur pour gérer les utilisateurs. Connectez-vous avec le compte de démonstration administrateur pour voir cette page."
+    },
+    "settings": {
+      "title": "Réglages",
+      "subtitle": "Personnalisez votre espace de travail.",
+      "profile": "Profil",
+      "language": "Langue",
+      "languageHint": "Toute l'interface change immédiatement, y compris le sens de la mise en page.",
+      "theme": "Thème",
+      "themeHint": "Choisissez clair, sombre, ou suivez votre système.",
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Système"
+    }
+  },
+  "common": {
+    "toggleTheme": "Changer de thème",
+    "switchLanguage": "Changer de langue",
+    "loading": "Chargement…",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  }
+}

@@ -2,7 +2,7 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
-import { ArrowUp, RotateCcw, Sparkles, Square, SquarePen } from "lucide-react";
+import { ArrowUp, Check, Copy, RotateCcw, Sparkles, Square, SquarePen } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Streamdown } from "streamdown";
 import "streamdown/styles.css";
@@ -18,12 +18,32 @@ export function Chat({ locale, labels, demoMode }: { locale: Locale; labels: Lab
     transport,
   });
   const [input, setInput] = useState("");
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const busy = status === "submitted" || status === "streaming";
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });
   }, [messages]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+    };
+  }, []);
+
+  async function copy(id: string, text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // The clipboard needs a secure context; leave the label as it is.
+      return;
+    }
+    setCopiedId(id);
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopiedId(null), 1500);
+  }
 
   function send(text: string) {
     const trimmed = text.trim();
@@ -117,16 +137,34 @@ export function Chat({ locale, labels, demoMode }: { locale: Locale; labels: Lab
                       <Sparkles className="size-4" />
                     </span>
                   )}
-                  <div
-                    dir="auto"
-                    className={cn(
-                      "min-w-0 rounded-2xl px-4 py-3 text-sm",
-                      isUser
-                        ? "bg-primary text-primary-foreground max-w-[80%] rounded-se-sm whitespace-pre-wrap"
-                        : "chat-markdown bg-muted max-w-[90%] rounded-ss-sm",
+                  <div className={cn("group flex min-w-0 flex-col", !isUser && "items-start")}>
+                    <div
+                      dir="auto"
+                      className={cn(
+                        "min-w-0 rounded-2xl px-4 py-3 text-sm",
+                        isUser
+                          ? "bg-primary text-primary-foreground max-w-[80%] rounded-se-sm whitespace-pre-wrap"
+                          : "chat-markdown bg-muted max-w-[90%] rounded-ss-sm",
+                      )}
+                    >
+                      {isUser ? text : <Streamdown isAnimating={isStreaming}>{text}</Streamdown>}
+                    </div>
+                    {!isUser && text.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => copy(message.id, text)}
+                        aria-label={copiedId === message.id ? labels.copied : labels.copy}
+                        title={copiedId === message.id ? labels.copied : labels.copy}
+                        className="text-muted-foreground hover:text-foreground focus-visible:text-foreground mt-1 inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs transition-opacity motion-reduce:transition-none sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+                      >
+                        {copiedId === message.id ? (
+                          <Check className="size-3.5" aria-hidden />
+                        ) : (
+                          <Copy className="size-3.5" aria-hidden />
+                        )}
+                        {copiedId === message.id ? labels.copied : labels.copy}
+                      </button>
                     )}
-                  >
-                    {isUser ? text : <Streamdown isAnimating={isStreaming}>{text}</Streamdown>}
                   </div>
                 </div>
               );

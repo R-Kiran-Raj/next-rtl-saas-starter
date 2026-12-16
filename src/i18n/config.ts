@@ -1,4 +1,4 @@
-export const locales = ["en", "ar"] as const;
+export const locales = ["en", "ar", "fr"] as const;
 
 export type Locale = (typeof locales)[number];
 
@@ -9,6 +9,7 @@ export const LOCALE_COOKIE = "NEXT_LOCALE";
 export const localeMeta: Record<Locale, { label: string; dir: "ltr" | "rtl"; numberingSystem: string }> = {
   en: { label: "English", dir: "ltr", numberingSystem: "latn" },
   ar: { label: "العربية", dir: "rtl", numberingSystem: "arab" },
+  fr: { label: "Français", dir: "ltr", numberingSystem: "latn" },
 };
 
 export function isLocale(value: string | undefined | null): value is Locale {
