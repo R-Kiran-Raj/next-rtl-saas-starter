@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getDirection, isLocale, negotiateLocale, switchLocalePath } from "./config";
+import { getDirection, isLocale, localeMeta, negotiateLocale, nextLocale, switchLocalePath } from "./config";
 
 describe("negotiateLocale", () => {
   it("falls back to the default locale without a header", () => {
@@ -44,5 +44,23 @@ describe("locale helpers", () => {
   it("returns the writing direction", () => {
     expect(getDirection("ar")).toBe("rtl");
     expect(getDirection("en")).toBe("ltr");
+  });
+});
+
+describe("Urdu (#1)", () => {
+  it("is a locale, right-to-left, and reachable from an Accept-Language tag", () => {
+    expect(isLocale("ur")).toBe(true);
+    expect(getDirection("ur")).toBe("rtl");
+    expect(negotiateLocale("ur-PK,ur;q=0.9,en;q=0.8")).toBe("ur");
+  });
+
+  it("labels itself in Urdu", () => {
+    expect(localeMeta.ur.label).toBe("اردو");
+  });
+
+  it("keeps the one-button switcher reaching every locale", () => {
+    expect(nextLocale("en")).toBe("ar");
+    expect(nextLocale("ar")).toBe("ur");
+    expect(nextLocale("ur")).toBe("en");
   });
 });

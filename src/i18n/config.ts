@@ -1,4 +1,4 @@
-export const locales = ["en", "ar"] as const;
+export const locales = ["en", "ar", "ur"] as const;
 
 export type Locale = (typeof locales)[number];
 
@@ -9,10 +9,17 @@ export const LOCALE_COOKIE = "NEXT_LOCALE";
 export const localeMeta: Record<Locale, { label: string; dir: "ltr" | "rtl"; numberingSystem: string }> = {
   en: { label: "English", dir: "ltr", numberingSystem: "latn" },
   ar: { label: "العربية", dir: "rtl", numberingSystem: "arab" },
+  // Urdu is written right to left and uses Latin digits in Pakistan.
+  ur: { label: "اردو", dir: "rtl", numberingSystem: "latn" },
 };
 
 export function isLocale(value: string | undefined | null): value is Locale {
   return locales.includes(value as Locale);
+}
+
+/** The next locale in the switcher, so one button reaches all of them. */
+export function nextLocale(locale: Locale): Locale {
+  return locales[(locales.indexOf(locale) + 1) % locales.length];
 }
 
 export function getDirection(locale: Locale) {

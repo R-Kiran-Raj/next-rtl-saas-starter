@@ -4,7 +4,7 @@ import { Languages } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { setLocalePreference } from "@/actions/auth";
-import { localeMeta, locales, switchLocalePath, type Locale } from "@/i18n/config";
+import { localeMeta, locales, nextLocale, switchLocalePath, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 
 export function LocaleSwitcher({
@@ -53,7 +53,7 @@ export function LocaleSwitcher({
     );
   }
 
-  const next = locales.find((l) => l !== locale) ?? locale;
+  const next = nextLocale(locale);
   return (
     <button
       type="button"

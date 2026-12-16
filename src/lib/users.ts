@@ -1,8 +1,9 @@
+import type { Locale } from "@/i18n/config";
 import type { Role } from "./session";
 
 export type User = {
   id: string;
-  name: { en: string; ar: string };
+  name: Record<Locale, string>;
   email: string;
   role: Role;
   status: "active" | "invited" | "suspended";
@@ -18,7 +19,7 @@ export const DEMO_PASSWORD = "demo1234";
 const users: User[] = [
   {
     id: "u_1",
-    name: { en: "Aisha Rahman", ar: "عائشة رحمن" },
+    name: { en: "Aisha Rahman", ar: "عائشة رحمن", ur: "عائشہ رحمان" },
     email: "admin@demo.dev",
     role: "admin",
     status: "active",
@@ -26,7 +27,7 @@ const users: User[] = [
   },
   {
     id: "u_2",
-    name: { en: "Omar Haddad", ar: "عمر حداد" },
+    name: { en: "Omar Haddad", ar: "عمر حداد", ur: "عمر حداد" },
     email: "member@demo.dev",
     role: "member",
     status: "active",
@@ -34,7 +35,7 @@ const users: User[] = [
   },
   {
     id: "u_3",
-    name: { en: "Layla Nasser", ar: "ليلى ناصر" },
+    name: { en: "Layla Nasser", ar: "ليلى ناصر", ur: "لیلیٰ ناصر" },
     email: "layla@demo.dev",
     role: "member",
     status: "invited",
@@ -42,7 +43,7 @@ const users: User[] = [
   },
   {
     id: "u_4",
-    name: { en: "Yusuf Karim", ar: "يوسف كريم" },
+    name: { en: "Yusuf Karim", ar: "يوسف كريم", ur: "یوسف کریم" },
     email: "yusuf@demo.dev",
     role: "member",
     status: "active",
@@ -50,7 +51,7 @@ const users: User[] = [
   },
   {
     id: "u_5",
-    name: { en: "Mariam Saleh", ar: "مريم صالح" },
+    name: { en: "Mariam Saleh", ar: "مريم صالح", ur: "مریم صالح" },
     email: "mariam@demo.dev",
     role: "admin",
     status: "suspended",
