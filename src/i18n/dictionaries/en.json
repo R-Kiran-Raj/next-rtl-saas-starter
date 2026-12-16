@@ -112,6 +112,8 @@
     },
     "assistant": {
       "title": "AI assistant",
+      "copy": "Copy message",
+      "copied": "Copied",
       "subtitle": "Ask anything in Arabic or English. Replies follow your language.",
       "placeholder": "Message the assistant… (Enter to send, Shift+Enter for a new line)",
       "send": "Send",
